@@ -29,13 +29,15 @@ For iOS App, please clone the project and build it, or if possible contribute th
 - Create account on [News Api](https://newsapi.org) and get your api key
 - If you want crash and analytics reporting, create a project on Firebase, enable crashlytics and analytics and paste the `google.services.json` file in `androidApp` directory for android else remove the firebase dependencies from android and project gradle files.
 
-Open Secrets.kt and add your api key
+Set your News API key (no key in source code):
 
-```kotlin
-object Secrets {
-    const val API_KEY = "" // your api key here
-}
-```
+- **Option A – local.properties** (recommended): Copy `local.properties.example` to `local.properties` and add:
+  ```properties
+  NEWS_API_KEY=your_newsapi_key_here
+  ```
+  `local.properties` is gitignored and must not be committed.
+
+- **Option B – Environment variable**: Set `NEWS_API_KEY` in your environment. The build generates `Secrets.kt` from this or from `local.properties`.
 
 ## App Features
 - Get all the latest news, with options to view from categories like Sports, Tech and many more 

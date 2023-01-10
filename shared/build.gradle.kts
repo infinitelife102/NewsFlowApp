@@ -1,9 +1,45 @@
+import java.util.Properties
+
 plugins {
     kotlin("multiplatform")
     id("com.android.library")
     id("kotlinx-serialization")
     id("kotlin-parcelize")
     id("com.squareup.sqldelight")
+}
+
+// API key from local.properties (NEWS_API_KEY=...) or environment variable NEWS_API_KEY
+val newsApiKey: String = run {
+    val localProps = rootProject.file("local.properties").takeIf { it.exists() }
+    val props = Properties().apply {
+        localProps?.inputStream()?.use { load(it) }
+    }
+    props.getProperty("NEWS_API_KEY")?.takeIf { it.isNotBlank() }
+        ?: System.getenv("NEWS_API_KEY")?.takeIf { it.isNotBlank() }
+        ?: error(
+            "NEWS_API_KEY is missing. Add to local.properties: NEWS_API_KEY=your_key\n" +
+            "Or set environment variable: NEWS_API_KEY"
+        )
+}
+
+val generatedSecretsDir = layout.buildDirectory.dir("generated/secrets/commonMain/kotlin").get().asFile
+
+tasks.register("generateSecrets") {
+    group = "build"
+    description = "Generates Secrets.kt from local.properties or NEWS_API_KEY env"
+    outputs.dir(generatedSecretsDir)
+    doLast {
+        val secretsFile = File(generatedSecretsDir, "dev/vaibhav/newsapp/utils/Secrets.kt")
+        secretsFile.parentFile.mkdirs()
+        secretsFile.writeText("""
+            |// Generated from local.properties (NEWS_API_KEY) or env NEWS_API_KEY. Do not edit.
+            |package dev.vaibhav.newsapp.utils
+            |
+            |object Secrets {
+            |    const val API_KEY = "$newsApiKey"
+            |}
+        """.trimMargin())
+    }
 }
 
 kotlin {
@@ -27,6 +63,7 @@ kotlin {
         val sqlDelightVersion = rootProject.extra["sqlDelightVersion"]
 
         val commonMain by getting {
+            kotlin.srcDir(generatedSecretsDir)
             dependencies{
                 implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:$kotlinXSerialization")
                 implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.4.0")
@@ -87,6 +124,10 @@ kotlin {
             iosSimulatorArm64Test.dependsOn(this)
         }
     }
+}
+
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+    dependsOn(tasks.named("generateSecrets"))
 }
 
 sqldelight {
