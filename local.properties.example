@@ -1,0 +1,4 @@
+## Copy to local.properties and fill in. Do not commit local.properties.
+#
+sdk.dir=C\:\\path\\to\\your\\Android\\Sdk
+NEWS_API_KEY=your_newsapi_key_here
