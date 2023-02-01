@@ -2,8 +2,6 @@
 //  ArticleView.swift
 //  iosApp
 //
-//  Created by Vaibhav Jaiswal on 11/12/22.
-//  Copyright © 2022 orgName. All rights reserved.
 //
 
 import SwiftUI

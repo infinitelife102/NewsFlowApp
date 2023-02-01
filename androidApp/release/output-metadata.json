@@ -4,7 +4,7 @@
     "type": "APK",
     "kind": "Directory"
   },
-  "applicationId": "dev.vaibhav.newsapp.android",
+  "applicationId": "app.newsflow.android",
   "variantName": "release",
   "elements": [
     {

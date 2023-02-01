@@ -2,8 +2,6 @@
 //  TopicItem.swift
 //  iosApp
 //
-//  Created by Vaibhav Jaiswal on 06/12/22.
-//  Copyright © 2022 orgName. All rights reserved.
 //
 
 import SwiftUI

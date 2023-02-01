@@ -9,10 +9,10 @@ plugins {
 }
 
 android {
-    namespace = "dev.vaibhav.newsapp.android"
+    namespace = "app.newsflow.android"
     compileSdk = 33
     defaultConfig {
-        applicationId = "dev.vaibhav.newsapp.android"
+        applicationId = "app.newsflow.android"
         minSdk = 26
         targetSdk = 33
         versionCode = 1

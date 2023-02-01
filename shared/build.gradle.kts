@@ -29,11 +29,11 @@ tasks.register("generateSecrets") {
     description = "Generates Secrets.kt from local.properties or NEWS_API_KEY env"
     outputs.dir(generatedSecretsDir)
     doLast {
-        val secretsFile = File(generatedSecretsDir, "dev/vaibhav/newsapp/utils/Secrets.kt")
+        val secretsFile = File(generatedSecretsDir, "app/newsflow/utils/Secrets.kt")
         secretsFile.parentFile.mkdirs()
         secretsFile.writeText("""
             |// Generated from local.properties (NEWS_API_KEY) or env NEWS_API_KEY. Do not edit.
-            |package dev.vaibhav.newsapp.utils
+            |package app.newsflow.utils
             |
             |object Secrets {
             |    const val API_KEY = "$newsApiKey"
@@ -132,13 +132,13 @@ tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach 
 
 sqldelight {
     database("NewsDatabase") {
-        packageName = "dev.vaibhav.newsapp.database"
+        packageName = "app.newsflow.database"
         sourceFolders = listOf("sqldelight")
     }
 }
 
 android {
-    namespace = "dev.vaibhav.newsapp"
+    namespace = "app.newsflow"
     compileSdk = 32
     defaultConfig {
         minSdk = 26
