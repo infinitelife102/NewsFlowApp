@@ -9,7 +9,10 @@ data class HomeScreenState(
     val topic: Topic = Topic.Headlines,
     val isLoading: Boolean = false,
     val error: String? = null,
-    val isRefreshing: Boolean = false
+    val isRefreshing: Boolean = false,
+    val selectedDate: String? = null,
+    val dateArticles: Map<Topic, List<Article>> = emptyMap(),
+    val isLoadingDate: Boolean = false
 ) {
     val topics = allTopics
 }

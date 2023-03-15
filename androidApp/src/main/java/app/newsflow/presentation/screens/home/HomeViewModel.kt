@@ -24,4 +24,8 @@ class HomeViewModel @Inject constructor(
     fun onSaveClick(article: Article) = viewModel.onSavePress(article)
 
     fun onRefresh() = viewModel.onRefresh()
+
+    fun onDateSelected(date: String) = viewModel.onDateSelected(date)
+
+    fun clearDateSelection() = viewModel.clearDateSelection()
 }

@@ -30,5 +30,20 @@ plugins {
 }
 
 tasks.register("clean", Delete::class) {
-    delete(rootProject.buildDir)
+    delete(rootProject.layout.buildDirectory)
+}
+
+subprojects {
+    configurations.all {
+        resolutionStrategy {
+            eachDependency {
+                if (requested.group == "org.jetbrains.kotlin" &&
+                    requested.name in listOf("kotlin-stdlib", "kotlin-stdlib-jdk7", "kotlin-stdlib-jdk8")
+                ) {
+                    useVersion("1.7.20")
+                    because("Align Kotlin stdlib to avoid duplicate classes")
+                }
+            }
+        }
+    }
 }

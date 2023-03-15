@@ -14,5 +14,9 @@ interface NewsRepo {
 
     suspend fun getArticleByUrl(url: String): Article
 
-    suspend fun searchNews(query:String):List<Article>
+    suspend fun searchNews(query: String): List<Article>
+
+    suspend fun getNewsByDate(date: String): List<Article>
+
+    suspend fun getNewsByDateByTopic(date: String, topic: Topic): List<Article>
 }

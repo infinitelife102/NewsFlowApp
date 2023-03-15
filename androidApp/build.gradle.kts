@@ -52,7 +52,8 @@ dependencies {
     implementation("androidx.compose.material:material:$composeVersion")
     implementation("androidx.activity:activity-compose:1.6.1")
 
-    implementation("androidx.compose.material3:material3:1.0.1")
+    implementation("androidx.compose.material3:material3:1.1.2")
+    implementation("androidx.compose.material:material-icons-extended:$composeVersion")
     implementation("io.coil-kt:coil-compose:2.2.2")
 
     implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.4.0")

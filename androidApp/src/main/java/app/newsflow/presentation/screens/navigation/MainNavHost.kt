@@ -10,7 +10,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import app.newsflow.android.presentation.screens.detail.ArticleScreen
 import app.newsflow.android.presentation.screens.home.HomeScreen
+import app.newsflow.android.presentation.screens.calendar.CalendarScreen
 import app.newsflow.android.presentation.screens.navigation.Screens.ArticleDetail
+import app.newsflow.android.presentation.screens.navigation.Screens.Calendar
 import app.newsflow.android.presentation.screens.navigation.Screens.Home
 import app.newsflow.android.presentation.screens.navigation.Screens.SavedArticles
 import app.newsflow.android.presentation.screens.saved.SavedArticlesScreen
@@ -41,6 +43,9 @@ fun MainNavHost(
                 },
                 navigateToSearchScreen = {
                     navController.navigateSafe(Screens.Search.route)
+                },
+                navigateToCalendarScreen = {
+                    navController.navigateSafe(Calendar.route)
                 }
             )
         }
@@ -67,6 +72,14 @@ fun MainNavHost(
                 modifier = Modifier.fillMaxSize(),
                 navigateToDetail = navigateToDetail,
                 onBackPress = navigateBack
+            )
+        }
+
+        composable(Calendar.route) {
+            CalendarScreen(
+                modifier = Modifier.fillMaxSize(),
+                onBackPress = navigateBack,
+                navigateToDetail = navigateToDetail
             )
         }
     }

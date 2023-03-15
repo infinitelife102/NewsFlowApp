@@ -18,7 +18,9 @@ fun SourceDto.toSource() = Source(
     name = name
 )
 
-fun ArticleDto.toArticle() = Article(
+fun ArticleDto.toArticle(): Article = toArticle(Topic.Headlines)
+
+fun ArticleDto.toArticle(topic: Topic) = Article(
     author = author ?: "",
     content = content ?: "",
     description = description ?: "",
@@ -27,7 +29,7 @@ fun ArticleDto.toArticle() = Article(
     title = title ?: "",
     url = url ?: "",
     urlToImage = urlToImage ?: "",
-    topic = Topic.Headlines,
+    topic = topic,
     saved = null
 )
 
