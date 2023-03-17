@@ -58,10 +58,6 @@ class NewsRepoImpl(
         return dataSource.getNewsByQuery(query).map { it.toArticle() }
     }
 
-    override suspend fun getNewsByDate(date: String): List<Article> {
-        return dataSource.getNewsByDate(date).map { it.toArticle() }
-    }
-
     override suspend fun getNewsByDateByTopic(date: String, topic: Topic): List<Article> {
         return dataSource.getNewsByDateForTopic(date, topic).map { it.toArticle(topic) }
     }

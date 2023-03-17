@@ -60,8 +60,7 @@ fun HomeScreen(
     viewModel: HomeViewModel = hiltViewModel(),
     navigateToDetail: (Article) -> Unit,
     navigateToSavedScreen: () -> Unit,
-    navigateToSearchScreen: () -> Unit = {},
-    navigateToCalendarScreen: () -> Unit = {}
+    navigateToSearchScreen: () -> Unit = {}
 ) {
     val state by viewModel.uiState.collectAsState()
     var showDatePicker by remember { mutableStateOf(false) }
@@ -101,8 +100,7 @@ fun HomeScreen(
                 scrollBehavior = scrollBehavior,
                 topic = state.topic,
                 navigateToSavedScreen = navigateToSavedScreen,
-                navigateToSearchScreen = navigateToSearchScreen,
-                navigateToCalendarScreen = navigateToCalendarScreen
+                navigateToSearchScreen = navigateToSearchScreen
             )
         },
     ) { paddingValues ->

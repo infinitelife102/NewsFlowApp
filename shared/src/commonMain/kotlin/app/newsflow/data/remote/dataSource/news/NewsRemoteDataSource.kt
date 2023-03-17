@@ -30,21 +30,6 @@ class NewsRemoteDataSource : RemoteDataSource() {
     }.articles
 
     /**
-     * Fetches news for a given date using the Everything endpoint.
-     * @param date ISO date string "yyyy-MM-dd"
-     */
-    suspend fun getNewsByDate(date: String): List<ArticleDto> =
-        get<NewsResponse>(EVERYTHING) {
-            url {
-                parameters.append("q", "news")
-                parameters.append("from", date)
-                parameters.append("to", date)
-                parameters.append("sortBy", "publishedAt")
-                parameters.append("language", "en")
-            }
-        }.articles
-
-    /**
      * Fetches news for a given date and topic (for Home screen: Headlines, Sports, Business, etc.).
      */
     suspend fun getNewsByDateForTopic(date: String, topic: Topic): List<ArticleDto> =
