@@ -1,98 +1,114 @@
-# NewsFlowApp
+# 📰 NewsFlowApp
 
-A news feed app for Android and iOS built with **Kotlin Multiplatform Mobile (KMM)**.
+<p align="center">
+  <img src="https://img.shields.io/badge/Kotlin-Multiplatform-purple?style=for-the-badge&logo=kotlin" alt="Kotlin Multiplatform" />
+  <img src="https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android" />
+  <img src="https://img.shields.io/badge/iOS-000000?style=for-the-badge&logo=apple&logoColor=white" alt="iOS" />
+  <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="License" />
+</p>
 
-## About
+---
 
-NewsFlowApp shares business logic in Kotlin and uses native UI: **Jetpack Compose** on Android and **SwiftUI** on iOS.
+### 🚀 Elevating Mobile Development with Kotlin Multiplatform
 
-- **Material You** theming with dynamic color on Android
-- **Dark and light** themes
-- **Offline cache** — read saved articles without a connection
-- **Global news** — country-specific feeds
+**NewsFlowApp** is a sophisticated, state-of-the-art news aggregator designed to showcase the power of **Kotlin Multiplatform Mobile (KMM)**. By bridging the gap between Android and iOS through a single shared codebase for business logic, this project exemplifies modern mobile architecture, performance optimization, and premium UI/UX design.
 
-## Build & Run
+> [!TIP]
+> This project demonstrates my ability to architect complex cross-platform solutions without compromising on the native feel and performance of each platform.
 
-### Requirements
+---
 
-- JDK 17+
-- Android Studio (for Android)
-- Xcode (for iOS, macOS only)
-- [News API](https://newsapi.org) key
+## 📸 visual Showcase
 
-### Setup
+Experience the fluid interface across different categories. Each screen is meticulously crafted using **Jetpack Compose** (Android) and **SwiftUI** (iOS), providing a truly native experience.
 
-1. Clone the repository.
+<p align="center">
+  <img src="image/headline.png" width="30%" alt="Headlines" />
+  <img src="image/business.png" width="30%" alt="Business News" />
+  <img src="image/sports.png" width="30%" alt="Sports News" />
+</p>
 
-2. **News API key** (never commit the key):
-   - Copy `local.properties.example` to `local.properties` and add:
-   ```properties
-   NEWS_API_KEY=your_newsapi_key_here
-   ```
-   - Or set the `NEWS_API_KEY` environment variable.  
-   - `local.properties` is gitignored.
+---
 
-3. **(Optional)** For Firebase Crashlytics/Analytics, add `google-services.json` to the `androidApp` directory, or remove the Firebase-related dependencies from the Gradle files if you do not use them.
+## ✨ Key Features
 
-### Android
+- 💎 **Seamless Cross-Platform Shared Logic**: ViewModels, Repositories, and Data Sources are shared using KMM.
+- 🎨 **Modern Native UI**: Fully implemented with **Jetpack Compose** (Android) and **SwiftUI** (iOS).
+- 🌓 **Adaptive Theming**: Full support for Dark & Light modes with **Material You** dynamic coloring on Android.
+- 💾 **Robust Offline Caching**: Powered by **SQLDelight**, ensuring a seamless reading experience even without an internet connection.
+- 🌍 **Global Reach**: Real-time news aggregation from around the world via **News API**.
+- 🛠️ **clean Architecture**: Strictly following **MVVM** and **Unidirectional Data Flow** for maximum testability and scalability.
 
-```bash
-./gradlew :androidApp:assembleDebug
+---
+
+## 🛠 Tech Stack & Tools
+
+| Category | technologies |
+| :--- | :--- |
+| **Core** | Kotlin Multiplatform Mobile (KMM), Coroutines, Flow |
+| **UI Frameworks** | Jetpack Compose (Android), SwiftUI (iOS) |
+| **Networking** | Ktor HTTP Client, Kotlin Serialization |
+| **Persistence** | SQLDelight (Multiplatform Local DB) |
+| **Dependency Injection** | Hilt (Android-side integration) |
+| **Data Source** | News API |
+
+---
+
+## 🏗 Architecture Overview
+
+The project is architected with a heavy focus on **Separation of Concerns** and **Reusability**.
+
+- **Shared Module (`shared`)**: Contains the "Brain" of the app — domain models, business rules, and data management.
+- **Native Apps (`androidApp`, `iosApp`)**: Focused solely on rendering the UI and handling platform-specific capabilities.
+
+```mermaid
+graph TD
+    A[News API] --> B(Ktor Client)
+    B --> C[Repositories]
+    D[(SQLDelight Cache)] <--> C
+    C --> E[Shared ViewModels]
+    E --> F{Platform UI}
+    F --> G[Jetpack Compose - Android]
+    F --> H[SwiftUI - iOS]
 ```
 
-APK output: `androidApp/build/outputs/apk/`
+---
 
-### iOS
+## 📂 Project Structure
 
-```bash
-./gradlew :shared:embedAndSignAppleFrameworkForXcode
-```
-
-Then open `iosApp/iosApp.xcodeproj` in Xcode and run the app.
-
-## Project structure
-
-```
+```text
 NewsFlowApp/
-├── androidApp/          # Android app (Jetpack Compose)
-├── iosApp/               # iOS app (SwiftUI)
-├── shared/               # KMM shared module
-│   ├── commonMain/       # Shared Kotlin (ViewModels, data, utils)
-│   ├── androidMain/      # Android-specific code
-│   └── iosMain/          # iOS-specific code
-└── build.gradle.kts
+├── androidApp/          # Android Native UI (Jetpack Compose)
+├── iosApp/               # iOS Native UI (SwiftUI)
+├── shared/               # The Multiplatform Core
+│   ├── commonMain/       # Shared ViewModels, Repositories, Data Logic
+│   ├── androidMain/      # Android-specific implementations
+│   └── iosMain/          # iOS-specific implementations
+└── image/                # Visual assets & Screenshots
 ```
 
-### Package layout (shared)
+---
 
-- `app.newsflow` — root
-  - `data` — local/remote data sources, repositories, models
-  - `domain` — domain models, use cases, repository interfaces
-  - `presentation` — screen state and shared ViewModels
-  - `utils` — utilities, extensions, serialization
-- `app.newsflow.database` — SQLDelight database
+## 🔧 Getting Started
 
-### Android app
+### 1. Prerequisites
+- **JDK 17+**
+- **Android Studio** (for Android development)
+- **Xcode** (for iOS development, macOS required)
 
-- `app.newsflow.android` — DI, Compose UI, theme
+### 2. Setup API Key
+Get your free API key from [News API](https://newsapi.org).
+Create a `local.properties` file in the root directory:
+```properties
+NEWS_API_KEY=your_api_key_here
+```
 
-## Tech stack
+### 3. Build & Run
+- **Android**: Run the `:androidApp` module in Android Studio.
+- **iOS**: 
+  ```bash
+  ./gradlew :shared:embedAndSignAppleFrameworkForXcode
+  ```
+  Then open `iosApp/iosApp.xcodeproj` and run.
 
-- **Kotlin Multiplatform Mobile** — shared logic for Android and iOS
-- **Kotlin Coroutines & Flow** — async and reactive state
-- **Jetpack Compose** (Android) / **SwiftUI** (iOS)
-- **SQLDelight** — local DB for saved articles
-- **Ktor** — HTTP client
-- **Kotlin Serialization** — JSON
-- **Hilt** — Android dependency injection
-- **News API** — news data
-
-## Architecture
-
-- **MVVM** — Model · View · ViewModel
-- **Shared ViewModels** — only the UI is platform-specific; state and logic are shared
-- **Unidirectional data flow** — Flow-based state
-
-## License
-
-MIT License. See [LICENSE](LICENSE) for details.
+---
