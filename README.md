@@ -9,23 +9,22 @@
 
 ---
 
-### 🚀 Elevating Mobile Development with Kotlin Multiplatform
+### 🚀 What is this project?
 
-**NewsFlowApp** is a sophisticated, state-of-the-art news aggregator designed to showcase the power of **Kotlin Multiplatform Mobile (KMM)**. By bridging the gap between Android and iOS through a single shared codebase for business logic, this project exemplifies modern mobile architecture, performance optimization, and premium UI/UX design.
+**NewsFlowApp** is a Kotlin Multiplatform news app that delivers topic-based daily news on both Android and iOS from one shared business-logic codebase.
+It demonstrates how to build a production-style cross-platform app with clean architecture, reactive state management, offline caching, and native UI on each platform.
 
 > [!TIP]
 > This project demonstrates my ability to architect complex cross-platform solutions without compromising on the native feel and performance of each platform.
 
 ---
 
-## 📸 visual Showcase
+## 📸 Visual Showcase
 
-Experience the fluid interface across different categories. Each screen is meticulously crafted using **Jetpack Compose** (Android) and **SwiftUI** (iOS), providing a truly native experience.
+Preview of the NewsFlowApp experience across categories and layouts.
 
 <p align="center">
-  <img src="image/headline.png" width="30%" alt="Headlines" />
-  <img src="image/business.png" width="30%" alt="Business News" />
-  <img src="image/sports.png" width="30%" alt="Sports News" />
+  <img src="image/NewsFlowApp.png" width="90%" alt="NewsFlowApp preview" />
 </p>
 
 ---
